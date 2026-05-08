@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "classId": { "type": "string" }
+      },
+      "required": ["name", "email", "classId"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Attendance record",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "entryTime": { "type": "string" },
+        "exitTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] }
+      },
+      "required": ["studentId", "date", "status"]
+    },
+    "Content": {
+      "title": "Content",
+      "description": "Educational content",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["video", "pdf", "quiz"] },
+        "isOfflineAvailable": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "type", "isOfflineAvailable"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Stores student profiles"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "Attendance",
+      "description": "Stores student attendance"
+    },
+    "/content/{contentId}": {
+      "schema": "Content",
+      "description": "Stores educational content"
+    }
+  }
+}

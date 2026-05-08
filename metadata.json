@@ -1,0 +1,6 @@
+{
+  "name": "SMVM Escola",
+  "description": "Sistema de gestão escolar integrado com controle de presença, plataforma de conteúdo educativo e dashboards de desempenho.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": []
+}
